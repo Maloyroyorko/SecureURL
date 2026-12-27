@@ -6,7 +6,7 @@
 
 This manual uses only your hosting control panel, browser, local file editor and archive extractor. No SSH, Terminal, shell commands, Composer, npm, or remote key generator are required. The menu names may vary with your cPanel/LiteSpeed provider; ask hosting support when your account does not expose a required feature.
 
-> Version 2.0.0 is a release candidate. Configure it on a dedicated staging subdomain first. The code has not yet passed live PHP/MySQL and end-to-end acceptance tests. Do not expose a public instance until the checks in this manual and TEST-PLAN.md pass.
+Configure SecureURL on a dedicated staging subdomain first and complete the [acceptance checklist](./TEST-PLAN.md) before public deployment.
 
 ## 1. 📋 Prerequisites
 
@@ -286,6 +286,6 @@ For upgrades, preserve the current database/configuration, read changelog and mi
 
 ## 18. 🛡️ Production checklist
 
-Use valid HTTPS, private configuration and backups, dedicated domain/origin, trusted proxy configuration, an account with scoped database privileges, current PHP/database patches, secure session storage, owner TOTP, edge request/body/time limits, monitoring, moderation and retention. Do not enable unrestricted public service without validating those controls. The local CAPTCHA can be automated; consider a stronger accessible edge challenge if necessary. Never claim that any URL shortener is inherently safe or vulnerability-free.
+Use valid HTTPS, private configuration and backups, dedicated domain/origin, trusted proxy configuration, an account with scoped database privileges, current PHP/database patches, secure session storage, owner TOTP, edge request/body/time limits, monitoring, moderation and retention. Do not enable unrestricted public service without validating those controls. The local CAPTCHA can be automated; consider a stronger accessible edge challenge if necessary.
 
 **Credit to: Maloy Roy Orko — Web Security Insights**

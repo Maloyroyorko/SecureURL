@@ -10,7 +10,6 @@
 [![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![MySQLi](https://img.shields.io/badge/database-MySQLi-4479A1?logo=mysql&logoColor=white)](https://www.php.net/manual/en/book.mysqli.php)
 [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
-[![Status](https://img.shields.io/badge/status-release%20candidate-orange)](./VERIFICATION.md)
 [![Hosting](https://img.shields.io/badge/hosting-cPanel%20%7C%20Apache-FC7A1E)](./HOSTING.md)
 
 **Developed by Maloy Roy Orko — Web Security Insights**
@@ -35,9 +34,6 @@ The URL above is an illustrative custom alias. Random aliases are 10 characters 
 - **Simple deployment:** upload files, import one database schema and open the setup wizard.
 - **Security-conscious defaults:** no server-side destination requests, previews for untrusted destinations, expiring links and explicit moderation.
 - **Independent hosting:** no Composer, Node.js server, remote analytics, external CAPTCHA provider or external QR service.
-
-> [!IMPORTANT]
-> Version 2.0.0 is a release candidate. Static source checks, JavaScript checks and QR construction checks were performed; PHP runtime, MySQL concurrency, HTTP integration and independent security verification still need to pass. No vulnerability-free or production-readiness guarantee is made.
 
 ## 🧭 Documentation
 
@@ -201,18 +197,9 @@ SecureURL/
 └── LICENSE
 ```
 
-## 🧪 Verification and release readiness
+## 🧪 Testing
 
-| Check | Status |
-|---|---|
-| Static source and structural checks | ✅ Performed |
-| JavaScript syntax and QR construction | ✅ Performed |
-| PHP syntax and unit tests | ⏳ Pending runtime |
-| Database CRUD and concurrent limits | ⏳ Pending runtime |
-| Browser HTTP acceptance and accessibility | ⏳ Pending deployment test |
-| Independent security assessment | ⏳ Pending |
-
-See [VERIFICATION.md](./VERIFICATION.md) and [TEST-PLAN.md](./TEST-PLAN.md). Test on a dedicated staging installation with synthetic destinations and credentials before enabling anonymous access. Do not mistake a structural check for an exploit-resistance proof.
+See [TEST-PLAN.md](./TEST-PLAN.md) for the acceptance checklist and [VERIFICATION.md](./VERIFICATION.md) for recorded test results and outstanding checks.
 
 ## 📜 License and credit
 
