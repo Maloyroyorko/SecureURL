@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HUWuMHQTmMqI/wbaUQ1m9GKIBBqz2cGRcvsDGS5HVRU='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>SecureURL — Offline setup key generator</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;background:#101a19;color:#edf7f3;margin:0;padding:24px}main{max-width:650px;margin:40px auto;padding:28px;background:#1a2926;border:1px solid #385a50;border-radius:16px}button{font:inherit;padding:10px 14px;margin:5px 5px 5px 0;border:0;border-radius:8px;background:#74dfb9;color:#101a19;font-weight:700;cursor:pointer}textarea{box-sizing:border-box;width:100%;min-height:160px;background:#101a19;color:#edf7f3;border:1px solid #385a50;padding:12px;font:14px monospace;overflow-wrap:anywhere}small{color:#b9d0c7}</style></head>
+<body><main><h1>SecureURL setup keys</h1><p>Open this downloaded file locally, preferably offline. It uses your browser’s cryptographic random generator. No data is sent or stored by this page.</p><p><strong>Do not upload this tool or the generated keys to your website or repository.</strong> Keep them private.</p><button id="generate" type="button">Generate keys</button><button id="clear" type="button">Clear</button><label for="result"><p>Private setup values (select and copy)</p></label><textarea id="result" readonly spellcheck="false" autocomplete="off"></textarea><p id="notice" role="status"></p><small>Maloy Roy Orko - Web Security Insights</small></main><script>'use strict';
+const button=document.getElementById('generate'),out=document.getElementById('result'),notice=document.getElementById('notice');
+const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+button.addEventListener('click',async()=>{
+  out.value=''; notice.textContent='';
+  try{
+    if(!globalThis.crypto?.getRandomValues||!globalThis.crypto?.subtle)throw new Error('Web Crypto unavailable');
+    const app=hex(crypto.getRandomValues(new Uint8Array(32)));
+    const token=hex(crypto.getRandomValues(new Uint8Array(32)));
+    const hash=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))));
+    out.value='APP_KEY='+app+'\nSETUP_TOKEN='+token+'\nSETUP_HASH='+hash;
+    notice.textContent='Generated locally. Copy privately; never upload or share these values.';
+  }catch(e){notice.textContent='Secure generation is unavailable. Open the downloaded file in an up-to-date trusted browser; do not use a public online generator.';}
+});
+document.getElementById('clear').addEventListener('click',()=>{out.value='';notice.textContent='Cleared.';});
+</script></body></html>

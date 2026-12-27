@@ -1,0 +1,11 @@
+# Apache 2.4 / cPanel, mod_rewrite and AllowOverride required.
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+<FilesMatch "(?i)^(config\.php|functions\.php|tests\.php|router\.php|setup-keys\.html|logo\.svg|.*\.(sql|md|log|bak|zip|txt|ini|env)|\..*)$">
+    Require all denied
+</FilesMatch>
+RewriteEngine On
+RewriteRule ^(?:config|functions|tests|router)\.php$ - [F,L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9][a-z0-9_-]{3,30}[a-z0-9])$ redirect.php?c=$1 [END]

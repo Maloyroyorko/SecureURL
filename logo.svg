@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
+ <title id="title">SecureURL</title><desc id="desc">SecureURL logo, a shield containing two interlocking links. Maloy Roy Orko - Web Security Insights.</desc>
+ <rect x="2" y="2" width="956" height="276" rx="28" fill="#101a19" stroke="#385a50" stroke-width="2"/>
+ <path d="M155 38L231 66V125C231 178 197 218 155 240C113 218 79 178 79 125V66Z" fill="#173c34" stroke="#74dfb9" stroke-width="5"/>
+ <g transform="translate(155 138) rotate(-44)" fill="none" stroke="#74dfb9" stroke-width="12" stroke-linecap="round">
+  <path d="M-24 0H-40A21 21 0 0 1-40-42H-12A21 21 0 0 1 9-21"/>
+  <path d="M24 0H40A21 21 0 0 1 40 42H12A21 21 0 0 1-9 21"/>
+  <path d="M-13 13L13-13"/>
+ </g>
+ <text x="270" y="118" fill="#edf7f3" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="-3">Secure<tspan fill="#74dfb9">URL</tspan></text>
+ <text x="272" y="161" fill="#b9d0c7" font-family="Arial, Helvetica, sans-serif" font-size="21">Security-focused, self-hosted URL shortener</text>
+ <path d="M272 183H884" stroke="#385a50" stroke-width="1"/>
+ <text x="272" y="211" fill="#edf7f3" font-family="Arial, Helvetica, sans-serif" font-size="19">Maloy Roy Orko · Web Security Insights</text>
+</svg>
