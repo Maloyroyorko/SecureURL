@@ -45,12 +45,13 @@ Static source/lexical checks only, not PHP lint or runtime evidence.
 - PASS: CSP no unsafe-inline or eval
 - PASS: route blocks source and local router
 
-PHP CLI, MySQL/MariaDB, and Apache are not available in this build environment. PHP syntax lint, PHP unit tests, database tests, HTTP smoke tests, concurrency tests, and independent security assessment remain pending.
+Pending release checks: PHP syntax lint, PHP unit tests, MySQL/MariaDB integration, Apache HTTP smoke tests, concurrency tests, and independent security assessment.
 
 JavaScript checks executed:
 - PASS: Node syntax checks for qrcode.js and script.js.
 - PASS: three local QR construction smoke tests, including longer configured URLs; no decoder or browser round-trip was run.
 
-## Repository documentation revision
+## Deployment verification
 
-The original v2.0.0 static and JavaScript checks above refer to the release-candidate source. The repository update adds an original SVG logo, a file-only hosting guide, and a local Web Crypto setup utility. The .htaccess file now also denies accidental access to the offline key helper and repository logo. Verification of the deployment instructions on a real cPanel installation remains pending.
+- PASS: offline setup utility key/token format, SHA-256 digest, and clearing (Node Web Crypto test).
+- Pending: cPanel installation acceptance testing.

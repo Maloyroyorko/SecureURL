@@ -9,7 +9,6 @@ try{
         $name=strtolower(field($_POST,'username',32));$pass=field($_POST,'password',72);
         if(!consume($db,$c,'account-login',$name,8,900)){rateDenied($db,900);}
         $a=usernameValid($name)?one($db,'SELECT * FROM admins WHERE username=? AND active=1',[$name]):null;
-        // Fixed dummy hash for unknown accounts; no default account/password.
         $dummy='$2y$12$RUmwOL/oPlTQOSHyvG61h.440SmvW7y/qYwiueCYiciz4zT4pBaES';
         $ok=password_verify($pass,$a['password_hash']??$dummy);
         if(!$a||!$ok||!useTotp($db,$c,$a,field($_POST,'otp',6))){

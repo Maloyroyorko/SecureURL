@@ -10,7 +10,6 @@ try{
     if(!$link||!linkActive($link))stop(404,'Link unavailable or expired.');
     $host=destinationAllowed($db,$c,$s,$link['destination']);
     if($host===null||$host!==$link['host'])stop(404,'Link unavailable.');
-    // Count successful GET opens, not individual people. No visitor identifiers stored in analytics.
     if($_SERVER['REQUEST_METHOD']==='GET'){
         $db->begin_transaction();
         try{
@@ -19,7 +18,6 @@ try{
             run($db,'INSERT INTO daily_opens(day,opens) VALUES(UTC_DATE(),1) ON DUPLICATE KEY UPDATE opens=opens+1');$db->commit();
         }catch(Throwable $e){$db->rollback();throw $e;}
     }
-    // Automatic navigation is restricted to explicitly trusted HTTPS hosts.
     if((int)$s['direct_enabled']&&policy($db,$host)==='allow'&&str_starts_with(strtolower($link['destination']),'https://')){
         header('Location: '.$link['destination'],true,302);exit;
     }

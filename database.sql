@@ -1,4 +1,3 @@
--- SecureURL 2.0.0: import into an EMPTY dedicated database as the database administrator.
 CREATE TABLE settings (
  id TINYINT UNSIGNED PRIMARY KEY,
  installed TINYINT UNSIGNED NOT NULL DEFAULT 0,

@@ -58,7 +58,6 @@ try{
             $db->begin_transaction();try{
                 $r=one($db,"SELECT * FROM reports WHERE id=? AND status='pending' FOR UPDATE",[$id]);
                 if(!$r){$db->rollback();stop(409,'Request already reviewed or unavailable.');}
-                // Approval disables the link; permanent removal requires a separately reauthenticated owner action.
                 if($decision==='approve')mutateLink($db,(int)$r['link_id'],'disable');
                 run($db,'UPDATE reports SET status=?,reviewed_at=UTC_TIMESTAMP() WHERE id=?',[$decision==='approve'?'approved':'rejected',$id]);
                 audit($db,$uid,'report_'.$decision,(string)$id);$db->commit();

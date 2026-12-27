@@ -167,7 +167,7 @@ All database operations use MySQLi. The server does not fetch, resolve, download
 8. Clear the setup hash and delete the installer after successful setup.
 9. Sign in at `/login.php`, enable TOTP, verify the security settings and complete the acceptance checklist.
 
-**Follow the full [step-by-step hosting manual](./HOSTING.md)** for exact fields, screenshots-independent instructions, file permissions, DNS/HTTPS checks, and troubleshooting. This is a new v2 database schema; do not import it over a v1 database.
+**Follow the full [step-by-step hosting manual](./HOSTING.md)** for configuration fields, file permissions, DNS/HTTPS checks, and troubleshooting. This is a new v2 database schema; do not import it over a v1 database.
 
 ## 📂 Flat project structure
 

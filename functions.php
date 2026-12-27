@@ -37,7 +37,6 @@ function stop(int $status, string $message): never {
     endPage(); exit;
 }
 function go(string $path): never {
-    // Only constants used by application call sites, never request data.
     header('Location: '.$path, true, 303); exit;
 }
 function failSafe(Throwable $e): never {
@@ -127,7 +126,6 @@ function checkBlock(mysqli $db,array $c): void {
         stop(403,'Access is restricted.');
     }
 }
-// Atomic fixed window. Each bucket is locked until the count and decision commit.
 function consume(mysqli $db,array $c,string $scope,string $subject,int $max,int $seconds): bool {
     if ($max<1||$seconds<1) return false;
     $slot=intdiv(time(),$seconds); $end=($slot+1)*$seconds;
